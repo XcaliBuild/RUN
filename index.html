@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VICTORY P.O.S — Démo Mobile Pro</title>
+    <title>VICTORY P.O.S — Démo Mobile</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -48,7 +48,18 @@
             overflow: hidden;
         }
 
-        /* Toast notification sans backdrop-filter */
+        /* Aucun effet visuel sur les boutons (#1) */
+        button, .icon-action, .dots-trigger, .biometric-trigger, .catalog-item-info, .login-footer span, .remove-item-btn {
+            outline: none;
+            box-shadow: none;
+            transition: none;
+        }
+        button:active, .icon-action:active, .dots-trigger:active, .biometric-trigger:active, .catalog-item-info:active, .login-footer span:active, .remove-item-btn:active {
+            background: inherit;
+            transform: none;
+            opacity: 1;
+        }
+
         .toast-banner {
             position: fixed;
             top: 14px;
@@ -62,17 +73,14 @@
             font-size: 0.84rem;
             font-weight: 400;
             z-index: 300;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.5);
             max-width: 92%;
             text-align: center;
             pointer-events: none;
             display: none;
         }
-        .toast-banner.show {
-            display: block;
-        }
+        .toast-banner.show { display: block; }
 
-        /* Logo Circulaire Victory / Entreprise */
+        /* Logo Circulaire */
         .brand-badge-circle {
             width: 96px;
             height: 96px;
@@ -83,7 +91,6 @@
             align-items: center;
             justify-content: center;
             color: #1A2B34;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
             margin: 0 auto;
             overflow: hidden;
             padding: 8px;
@@ -119,9 +126,7 @@
             justify-content: space-between;
             padding: 22px 26px 24px;
         }
-        #login-screen.hidden {
-            display: none;
-        }
+        #login-screen.hidden { display: none; }
 
         .login-top-bar {
             display: flex;
@@ -197,9 +202,7 @@
             justify-content: center;
             margin: 6px 0;
             cursor: pointer;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
         }
-        .btn-login-arrow:active { background: #E2E8F0; }
 
         .biometric-trigger {
             display: flex;
@@ -254,9 +257,8 @@
             border-top: 1px solid rgba(255,255,255,0.09);
         }
         .login-footer span { cursor: pointer; }
-        .login-footer span:hover { color: #FFFFFF; }
 
-        /* ================= ÉCRAN PRINCIPAL PLEIN ÉCRAN ================= */
+        /* ================= ÉCRAN PRINCIPAL ================= */
         #pos-screen {
             display: flex;
             flex-direction: column;
@@ -292,7 +294,7 @@
             gap: 8px;
         }
         .top-pill-btn {
-            background: rgba(255, 255, 255, 0.09);
+            background: transparent;
             border: 1px solid rgba(255, 255, 255, 0.18);
             color: #FFFFFF;
             padding: 7px 11px;
@@ -304,7 +306,6 @@
             align-items: center;
             gap: 6px;
         }
-        .top-pill-btn:active { background: rgba(255, 255, 255, 0.18); }
 
         .dots-trigger {
             font-size: 1.45rem;
@@ -315,7 +316,6 @@
             color: #FFFFFF;
         }
 
-        /* Liste des articles avec scrollbar fonctionnelle */
         .cart-section {
             flex: 1;
             min-height: 92px;
@@ -370,7 +370,6 @@
             cursor: pointer;
         }
 
-        /* Affichage Montant Principal */
         .amount-display-area {
             border-bottom: 1px solid var(--border-subtle);
             padding-bottom: 8px;
@@ -402,7 +401,7 @@
             margin-top: 4px;
         }
 
-        /* Barre Paiements Rapides */
+        /* Barre d'actions Reçu / Vente / USB / Clé Cryptée */
         .quick-actions-row {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -413,8 +412,8 @@
             gap: 4px;
         }
         .q-action-btn {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.12);
             color: #FFFFFF;
             cursor: pointer;
             padding: 9px 4px;
@@ -422,12 +421,10 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
-            font-size: 0.86rem;
+            font-size: 0.8rem;
             border-radius: 12px;
         }
-        .q-action-btn:active { background: rgba(255,255,255,0.14); }
 
-        /* Grand Pavé Numérique */
         .keypad-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -435,8 +432,8 @@
             flex-shrink: 0;
         }
         .key-btn {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             color: #FFFFFF;
             height: 68px;
             font-size: 1.85rem;
@@ -447,9 +444,6 @@
             cursor: pointer;
             border-radius: 16px;
         }
-        .key-btn:active {
-            background: rgba(255, 255, 255, 0.14);
-        }
         .key-check { color: var(--accent-green); font-size: 1.55rem; }
         .key-icon-sm { font-size: 1.35rem; color: rgba(255, 255, 255, 0.92); }
 
@@ -457,7 +451,7 @@
         .scanner-stage {
             position: relative;
             width: 100%;
-            height: 230px;
+            height: 220px;
             border-radius: 16px;
             overflow: hidden;
             background: #091B24;
@@ -499,7 +493,7 @@
             pointer-events: none;
         }
 
-        /* ================= MODALES OPAQUES ANTI-BUG GPU ================= */
+        /* ================= MODALES ================= */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -510,9 +504,8 @@
             padding: 16px;
             z-index: 200;
         }
-        .modal-overlay.active {
-            display: flex;
-        }
+        .modal-overlay.active { display: flex; }
+
         .modal-box {
             background: var(--modal-bg);
             border: 1px solid rgba(255, 255, 255, 0.18);
@@ -520,7 +513,6 @@
             width: 100%;
             max-width: 410px;
             padding: 20px;
-            box-shadow: 0 22px 44px rgba(0, 0, 0, 0.65);
             max-height: 88dvh;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
@@ -532,11 +524,26 @@
             margin-bottom: 14px;
             padding-bottom: 10px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            gap: 8px;
+        }
+        .modal-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .back-to-menu-btn {
+            background: transparent;
+            border: none;
+            color: var(--accent-teal);
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 2px 4px;
         }
         .modal-top h3 {
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             font-weight: 500;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.6px;
         }
         .close-x {
             cursor: pointer;
@@ -550,7 +557,7 @@
             padding: 12px;
             border-radius: 12px;
             border: 1px solid rgba(255, 255, 255, 0.18);
-            background: rgba(255, 255, 255, 0.06);
+            background: transparent;
             color: #FFFFFF;
             font-size: 0.85rem;
             font-weight: 400;
@@ -582,7 +589,17 @@
             margin-bottom: 10px;
             outline: none;
         }
-        .m-input:focus { border-color: var(--accent-teal); }
+
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 0.82rem;
+        }
 
         .catalog-item {
             display: flex;
@@ -606,7 +623,7 @@
             font-family: 'Courier New', monospace;
             font-size: 0.76rem;
             margin-bottom: 12px;
-            max-height: 260px;
+            max-height: 240px;
             overflow-y: auto;
         }
         .receipt-paper.format-a4 {
@@ -622,18 +639,16 @@
             margin: 0 auto 6px;
         }
 
-        .nfc-pulse-box {
-            text-align: center;
-            padding: 18px;
-            border-radius: 16px;
-            background: rgba(88, 153, 178, 0.12);
-            border: 1px solid rgba(88, 153, 178, 0.35);
-            margin-bottom: 14px;
-        }
-        .nfc-pulse-icon {
-            font-size: 2.6rem;
-            color: var(--accent-green);
-            margin-bottom: 8px;
+        .crypto-box {
+            background: #081A23;
+            border: 1px solid rgba(88, 153, 178, 0.4);
+            border-radius: 12px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 0.72rem;
+            word-break: break-all;
+            margin-bottom: 10px;
+            color: #A7F3D0;
         }
     </style>
 </head>
@@ -645,8 +660,8 @@
     <!-- ================= ÉCRAN LOGIN ================= -->
     <div id="login-screen">
         <div class="login-top-bar">
-            <span>login</span>
-            <span style="color:var(--accent-green); font-size:0.74rem;"><i class="fa-solid fa-shield-halved"></i> Sécurisé SHA-256</span>
+            <span id="t-login-label">login</span>
+            <span style="color:var(--accent-green); font-size:0.74rem;"><i class="fa-solid fa-shield-halved"></i> SHA-256</span>
         </div>
 
         <div class="login-center">
@@ -656,7 +671,7 @@
             </div>
 
             <div class="login-brand-name" id="login-company-name">VICTORY P.O.S</div>
-            <div class="login-welcome-sub">Connexion opérateur &amp; démonstration</div>
+            <div class="login-welcome-sub" id="t-login-sub">Connexion opérateur &amp; démonstration</div>
 
             <div class="login-box">
                 <div class="login-field">
@@ -683,8 +698,8 @@
         </div>
 
         <div class="login-footer">
-            <span onclick="openModal('modal-security')">sécurité</span>
-            <span onclick="openModal('modal-settings')">settings</span>
+            <span onclick="openModal('modal-security', false)" id="t-security-link">sécurité</span>
+            <span onclick="openModal('modal-settings', false)" id="t-settings-link">settings</span>
         </div>
     </div>
 
@@ -696,13 +711,13 @@
                 <div class="b-sub">POS</div>
             </div>
             <div class="header-actions">
-                <button class="top-pill-btn" onclick="openModal('modal-catalog')">
-                    <i class="fa-solid fa-boxes-stacked"></i> Catalogue
+                <button class="top-pill-btn" onclick="openModal('modal-catalog', false)">
+                    <i class="fa-solid fa-boxes-stacked"></i> <span id="t-btn-catalog">Catalogue</span>
                 </button>
-                <button class="top-pill-btn" onclick="openReceiptModal()">
-                    <i class="fa-solid fa-file-pdf"></i> Reçu
+                <button class="top-pill-btn" onclick="openReceiptModal(false)">
+                    <i class="fa-solid fa-file-pdf"></i> <span id="t-btn-receipt">Reçu</span>
                 </button>
-                <div class="dots-trigger" onclick="openModal('modal-menu')">...</div>
+                <div class="dots-trigger" onclick="openModal('modal-menu', false)">...</div>
             </div>
         </div>
 
@@ -711,25 +726,26 @@
         </div>
 
         <div class="amount-display-area">
-            <div class="live-input-hint" id="input-hint">Prêt</div>
+            <div class="live-input-hint" id="input-hint">Prêt • Douchette USB active</div>
             <div class="main-total-value">
                 <span id="total-number">0,00</span>
                 <span class="currency-sup" id="currency-symbol">€</span>
             </div>
         </div>
 
+        <!-- #5 Système orienté Reçus / Ventes / Douchette USB / Clé Cryptée Victory Manager -->
         <div class="quick-actions-row">
-            <button class="q-action-btn" onclick="processQuickPayment('Apple Pay')">
-                <i class="fa-brands fa-apple"></i> Pay
+            <button class="q-action-btn" onclick="saveCurrentSale()">
+                <i class="fa-solid fa-floppy-disk"></i> <span id="t-qa-save">Vente</span>
             </button>
-            <button class="q-action-btn" onclick="openNfcModal()">
-                <i class="fa-solid fa-wifi" style="transform:rotate(90deg);"></i> NFC
+            <button class="q-action-btn" onclick="openReceiptModal(false)">
+                <i class="fa-solid fa-envelope"></i> <span id="t-qa-mail">Mail/PDF</span>
             </button>
-            <button class="q-action-btn" onclick="processQuickPayment('PayPal')">
-                <span style="font-weight:600; font-style:italic;">PayPal</span>
+            <button class="q-action-btn" onclick="openScannerModal('pos', false)">
+                <i class="fa-solid fa-barcode"></i> <span id="t-qa-usb">Scan</span>
             </button>
-            <button class="q-action-btn" onclick="openScannerModal('pos')">
-                <i class="fa-solid fa-expand"></i> Scan
+            <button class="q-action-btn" onclick="openCryptoKeyModal(false)">
+                <i class="fa-solid fa-key"></i> <span id="t-qa-key">Clé VM</span>
             </button>
         </div>
 
@@ -747,16 +763,16 @@
             <button class="key-btn" onclick="pressKey('1')">1</button>
             <button class="key-btn" onclick="pressKey('2')">2</button>
             <button class="key-btn" onclick="pressKey('3')">3</button>
-            <button class="key-btn" onclick="openModal('modal-discount')">%</button>
+            <button class="key-btn" onclick="openModal('modal-discount', false)">%</button>
 
             <button class="key-btn" onclick="pressKey('0')">0</button>
             <button class="key-btn" onclick="pressKey(',')">,</button>
             <button class="key-btn key-check" onclick="validateEntry()"><i class="fa-solid fa-check"></i></button>
-            <button class="key-btn key-icon-sm" onclick="openReceiptModal()"><i class="fa-solid fa-receipt"></i></button>
+            <button class="key-btn key-icon-sm" onclick="openReceiptModal(false)"><i class="fa-solid fa-receipt"></i></button>
         </div>
     </div>
 
-    <!-- ================= MODALES ================= -->
+    <!-- ================= MENU & SOUS-FENÊTRES AVEC <- RETOUR MENU ET X FERMER ================= -->
 
     <div class="modal-overlay" id="modal-menu">
         <div class="modal-box">
@@ -764,35 +780,41 @@
                 <h3>MENU</h3>
                 <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-menu')"></i>
             </div>
-            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-catalog')">
-                <i class="fa-solid fa-tags"></i> Catalogue &amp; Produits
+            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-catalog', true)">
+                <i class="fa-solid fa-tags"></i> <span id="t-m-catalog">Catalogue &amp; Produits</span>
             </button>
-            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-discount')">
-                <i class="fa-solid fa-percent"></i> Réduction &amp; Remise
+            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-discount', true)">
+                <i class="fa-solid fa-percent"></i> <span id="t-m-discount">Réduction &amp; Remise</span>
             </button>
-            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-history')">
-                <i class="fa-solid fa-cash-register"></i> Historique &amp; Clôture Z
+            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-history', true)">
+                <i class="fa-solid fa-cash-register"></i> <span id="t-m-history">Historique &amp; Clôture Z</span>
             </button>
-            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-backup')">
-                <i class="fa-brands fa-dropbox"></i> Backup Clôture &amp; Récupération
+            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-backup', true)">
+                <i class="fa-brands fa-dropbox"></i> <span id="t-m-backup">Backup Clôture &amp; Récupération</span>
             </button>
-            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-company')">
-                <i class="fa-solid fa-building"></i> Entreprise Infos &amp; Reçu
+            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-company', true)">
+                <i class="fa-solid fa-building"></i> <span id="t-m-company">Entreprise Infos &amp; TVA</span>
             </button>
-            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-server')">
-                <i class="fa-solid fa-server"></i> Compte Serveur (Démo)
+            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-tpe', true)">
+                <i class="fa-solid fa-terminal"></i> <span id="t-m-tpe">TPE (USB / Réseau) &amp; Douchette</span>
             </button>
-            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-settings')">
-                <i class="fa-solid fa-gear"></i> Paramètres, Devise &amp; Langues
+            <button class="m-btn" onclick="openCryptoKeyModal(true)">
+                <i class="fa-solid fa-key"></i> <span id="t-m-crypto">Clé Cryptée Victory Manager</span>
+            </button>
+            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-server', true)">
+                <i class="fa-solid fa-server"></i> <span id="t-m-server">Compte Serveur (Démo)</span>
+            </button>
+            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-settings', true)">
+                <i class="fa-solid fa-gear"></i> <span id="t-m-settings">Paramètres, Réseau &amp; Langues</span>
             </button>
             <button class="m-btn" onclick="requestBankAccess()">
-                <i class="fa-solid fa-university"></i> CB / Compte Bancaire (Admin)
+                <i class="fa-solid fa-university"></i> <span id="t-m-bank">CB / Compte Bancaire (Admin)</span>
             </button>
-            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-security')">
-                <i class="fa-solid fa-shield-halved"></i> Sécurité &amp; Journal d'Audit
+            <button class="m-btn" onclick="switchModal('modal-menu', 'modal-security', true)">
+                <i class="fa-solid fa-shield-halved"></i> <span id="t-m-security">Sécurité &amp; Audit</span>
             </button>
             <button class="m-btn danger" onclick="lockApp()">
-                <i class="fa-solid fa-lock"></i> Verrouiller (Login)
+                <i class="fa-solid fa-lock"></i> <span id="t-m-lock">Verrouiller (Login)</span>
             </button>
         </div>
     </div>
@@ -800,7 +822,10 @@
     <div class="modal-overlay" id="modal-confirm-clear">
         <div class="modal-box" style="text-align:center;">
             <div class="modal-top">
-                <h3>ANNULER TRANSACTION</h3>
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" onclick="backToMenu('modal-confirm-clear')">&lt;-</button>
+                    <h3>ANNULER TRANSACTION</h3>
+                </div>
                 <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-confirm-clear')"></i>
             </div>
             <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:16px;">
@@ -811,32 +836,16 @@
         </div>
     </div>
 
-    <div class="modal-overlay" id="modal-nfc">
-        <div class="modal-box" style="text-align:center;">
-            <div class="modal-top">
-                <h3>PAIEMENT NFC SANS CONTACT</h3>
-                <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-nfc')"></i>
-            </div>
-            <div class="nfc-pulse-box">
-                <div class="nfc-pulse-icon"><i class="fa-solid fa-wifi" style="transform:rotate(90deg);"></i></div>
-                <div style="font-size:1.7rem; font-weight:300; margin-bottom:6px;" id="nfc-amount-display">0,00 €</div>
-                <div style="font-size:0.78rem; color:var(--text-muted);" id="nfc-status-text">
-                    Approchez la carte ou le smartphone NFC...
-                </div>
-            </div>
-            <button class="m-btn success" onclick="triggerNfcPayment()">
-                <i class="fa-solid fa-check-circle"></i> Lire Tag / Carte NFC (Démo)
-            </button>
-        </div>
-    </div>
-
     <div class="modal-overlay" id="modal-catalog">
         <div class="modal-box">
             <div class="modal-top">
-                <h3>CATALOGUE PRODUITS</h3>
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" onclick="backToMenu('modal-catalog')">&lt;-</button>
+                    <h3>CATALOGUE PRODUITS</h3>
+                </div>
                 <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-catalog')"></i>
             </div>
-            <button class="m-btn primary" onclick="openScannerModal('catalog')">
+            <button class="m-btn primary" onclick="openScannerModal('catalog', true)">
                 <i class="fa-solid fa-barcode"></i> Scanner Code-Barre Produit
             </button>
             <div id="catalog-list"></div>
@@ -853,7 +862,10 @@
     <div class="modal-overlay" id="modal-auth">
         <div class="modal-box">
             <div class="modal-top">
-                <h3 id="auth-title">AUTORISATION ADMIN</h3>
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" onclick="backToMenu('modal-auth')">&lt;-</button>
+                    <h3 id="auth-title">AUTORISATION ADMIN</h3>
+                </div>
                 <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-auth')"></i>
             </div>
             <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;" id="auth-desc">
@@ -872,7 +884,10 @@
     <div class="modal-overlay" id="modal-discount">
         <div class="modal-box">
             <div class="modal-top">
-                <h3>RÉDUCTION &amp; REMISE</h3>
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" onclick="backToMenu('modal-discount')">&lt;-</button>
+                    <h3>RÉDUCTION &amp; REMISE</h3>
+                </div>
                 <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-discount')"></i>
             </div>
             <label class="m-label">Commentaire / Motif</label>
@@ -891,7 +906,10 @@
     <div class="modal-overlay" id="modal-history">
         <div class="modal-box">
             <div class="modal-top">
-                <h3>HISTORIQUE &amp; CLÔTURE Z</h3>
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" onclick="backToMenu('modal-history')">&lt;-</button>
+                    <h3>HISTORIQUE &amp; CLÔTURE Z</h3>
+                </div>
                 <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-history')"></i>
             </div>
             <div style="text-align:center; margin-bottom:12px; padding:10px; background:rgba(255,255,255,0.05); border-radius:12px;">
@@ -906,10 +924,13 @@
     <div class="modal-overlay" id="modal-backup">
         <div class="modal-box">
             <div class="modal-top">
-                <h3>BACKUP CLÔTURE &amp; RÉCUPÉRATION</h3>
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" onclick="backToMenu('modal-backup')">&lt;-</button>
+                    <h3>BACKUP CLÔTURE</h3>
+                </div>
                 <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-backup')"></i>
             </div>
-            <label class="m-label">Cible de sauvegarde (Dropbox / Serveur externe)</label>
+            <label class="m-label">Serveur externe / Dropbox</label>
             <input type="text" id="backup-endpoint" class="m-input" value="https://content.dropboxapi.com/2/files/upload (Démo)">
             <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:10px;" id="backup-status-info">
                 Dernier backup : Aucun envoi récent
@@ -926,16 +947,20 @@
         </div>
     </div>
 
+    <!-- #4 Entreprise Infos + TVA + Bouton Afficher TVA sur le reçu -->
     <div class="modal-overlay" id="modal-company">
         <div class="modal-box">
             <div class="modal-top">
-                <h3>ENTREPRISE INFOS &amp; REÇU</h3>
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" onclick="backToMenu('modal-company')">&lt;-</button>
+                    <h3>ENTREPRISE INFOS</h3>
+                </div>
                 <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-company')"></i>
             </div>
-            <label class="m-label">Nom de l'entreprise (affiché au Login &amp; Reçu)</label>
+            <label class="m-label">Nom de l'entreprise</label>
             <input type="text" id="comp-name" class="m-input" value="VICTORY COMMERCE SARL">
 
-            <label class="m-label">Adresse de l'entreprise</label>
+            <label class="m-label">Adresse</label>
             <input type="text" id="comp-address" class="m-input" value="12 Rue de la Paix, 75002 Paris">
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
@@ -949,10 +974,23 @@
                 </div>
             </div>
 
-            <label class="m-label">Email entreprise</label>
-            <input type="email" id="comp-email" class="m-input" value="contact@victorypos-demo.fr">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div>
+                    <label class="m-label">Email entreprise</label>
+                    <input type="email" id="comp-email" class="m-input" value="contact@victorypos-demo.fr">
+                </div>
+                <div>
+                    <label class="m-label">N° TVA / Taux (%)</label>
+                    <input type="text" id="comp-vat" class="m-input" value="FR123456789 (20%)">
+                </div>
+            </div>
 
-            <label class="m-label">Logo entreprise (PNG — affiché au Login &amp; Reçu)</label>
+            <div class="toggle-row">
+                <span>Afficher la TVA sur le reçu</span>
+                <input type="checkbox" id="comp-show-vat" checked>
+            </div>
+
+            <label class="m-label">Logo entreprise (PNG)</label>
             <input type="file" id="comp-logo-file" accept="image/png,image/*" class="m-input" onchange="handleLogoUpload(event)">
 
             <label class="m-label">Termes et conditions (court)</label>
@@ -968,10 +1006,60 @@
         </div>
     </div>
 
+    <!-- #6 & #7 TPE (USB / Réseau) & Douchette Scanner USB -->
+    <div class="modal-overlay" id="modal-tpe">
+        <div class="modal-box">
+            <div class="modal-top">
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" onclick="backToMenu('modal-tpe')">&lt;-</button>
+                    <h3>TPE (USB / RÉSEAU) &amp; USB</h3>
+                </div>
+                <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-tpe')"></i>
+            </div>
+            <label class="m-label">Interface TPE</label>
+            <select id="tpe-interface" class="m-input">
+                <option value="USB Serial / HID">TPE par USB</option>
+                <option value="Réseau TCP/IP">TPE par Réseau (IP / Port)</option>
+            </select>
+            <label class="m-label">Adresse IP / Port TPE (si Réseau)</label>
+            <input type="text" id="tpe-endpoint" class="m-input" value="192.168.1.50:8080">
+            <label class="m-label">Douchette Scanner USB (HID)</label>
+            <input type="text" id="usb-scanner-status" class="m-input" value="Prête (saisie rapide + Entrée)" readonly>
+            <button class="m-btn success" onclick="triggerTpeTransaction()">
+                <i class="fa-solid fa-credit-card"></i> Envoyer Montant vers TPE (Démo)
+            </button>
+        </div>
+    </div>
+
+    <!-- #7 Clé Cryptée vers Victory Manager -->
+    <div class="modal-overlay" id="modal-crypto">
+        <div class="modal-box">
+            <div class="modal-top">
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" id="crypto-back-btn" onclick="backToMenu('modal-crypto')">&lt;-</button>
+                    <h3>CLÉ CRYPTÉE VICTORY MANAGER</h3>
+                </div>
+                <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-crypto')"></i>
+            </div>
+            <label class="m-label">Cible Victory Manager PC (Réseau local)</label>
+            <input type="text" id="vm-target-ip" class="m-input" value="192.168.1.100:9443">
+            <div class="crypto-box" id="crypto-key-output"></div>
+            <button class="m-btn primary" onclick="generateEncryptedKey()">
+                <i class="fa-solid fa-key"></i> Générer Clé Cryptée Vente / Clôture
+            </button>
+            <button class="m-btn success" onclick="sendKeyToVictoryManager()">
+                <i class="fa-solid fa-share-nodes"></i> Envoyer Clé vers Victory Manager
+            </button>
+        </div>
+    </div>
+
     <div class="modal-overlay" id="modal-server">
         <div class="modal-box">
             <div class="modal-top">
-                <h3>COMPTE SERVEUR (DÉMO)</h3>
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" onclick="backToMenu('modal-server')">&lt;-</button>
+                    <h3>COMPTE SERVEUR (DÉMO)</h3>
+                </div>
                 <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-server')"></i>
             </div>
             <label class="m-label">Serveur Démo</label>
@@ -989,10 +1077,14 @@
         </div>
     </div>
 
+    <!-- #2 & #8 Paramètres Réseau (DNS, IPv4/IPv6) & Langues -->
     <div class="modal-overlay" id="modal-settings">
         <div class="modal-box">
             <div class="modal-top">
-                <h3>PARAMÈTRES, DEVISE &amp; LANGUE</h3>
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" onclick="backToMenu('modal-settings')">&lt;-</button>
+                    <h3>PARAMÈTRES &amp; RÉSEAU</h3>
+                </div>
                 <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-settings')"></i>
             </div>
             <label class="m-label">Langue</label>
@@ -1002,6 +1094,7 @@
                 <option value="es">Español (ES)</option>
                 <option value="de">Deutsch (DE)</option>
             </select>
+
             <label class="m-label">Devise</label>
             <select id="currency-select" class="m-input" onchange="changeCurrency(this.value)">
                 <option value="€">EUR (€)</option>
@@ -1010,14 +1103,36 @@
                 <option value="CHF">CHF</option>
                 <option value="DH">MAD (DH)</option>
             </select>
-            <button class="m-btn primary" onclick="closeModal('modal-settings')">Fermer</button>
+
+            <hr style="border-color:rgba(255,255,255,0.1); margin:10px 0;">
+            <label class="m-label">Adresse IPv4</label>
+            <input type="text" id="net-ipv4" class="m-input" value="192.168.1.24">
+
+            <label class="m-label">Adresse IPv6</label>
+            <input type="text" id="net-ipv6" class="m-input" value="fe80::1a2b:3c4d:5e6f:7g8h">
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div>
+                    <label class="m-label">DNS Primaire</label>
+                    <input type="text" id="net-dns1" class="m-input" value="8.8.8.8">
+                </div>
+                <div>
+                    <label class="m-label">DNS Secondaire</label>
+                    <input type="text" id="net-dns2" class="m-input" value="1.1.1.1">
+                </div>
+            </div>
+
+            <button class="m-btn primary" onclick="saveNetworkAndSettings()">Enregistrer Réseau &amp; Paramètres</button>
         </div>
     </div>
 
     <div class="modal-overlay" id="modal-bank">
         <div class="modal-box">
             <div class="modal-top">
-                <h3>CB &amp; COMPTE BANCAIRE</h3>
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" onclick="backToMenu('modal-bank')">&lt;-</button>
+                    <h3>CB &amp; COMPTE BANCAIRE</h3>
+                </div>
                 <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-bank')"></i>
             </div>
             <label class="m-label">Titulaire du compte</label>
@@ -1033,7 +1148,10 @@
     <div class="modal-overlay" id="modal-security">
         <div class="modal-box">
             <div class="modal-top">
-                <h3>SÉCURITÉ &amp; JOURNAL D'AUDIT</h3>
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" onclick="backToMenu('modal-security')">&lt;-</button>
+                    <h3>SÉCURITÉ &amp; AUDIT</h3>
+                </div>
                 <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-security')"></i>
             </div>
             <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px; line-height:1.45;">
@@ -1048,7 +1166,10 @@
     <div class="modal-overlay" id="modal-scanner">
         <div class="modal-box">
             <div class="modal-top">
-                <h3>SCANNER CODE-BARRES</h3>
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" id="scanner-back-btn" onclick="backToMenu('modal-scanner')">&lt;-</button>
+                    <h3>SCANNER CODE-BARRES</h3>
+                </div>
                 <i class="fa-solid fa-xmark close-x" onclick="closeScannerModal()"></i>
             </div>
             <div class="scanner-stage">
@@ -1063,7 +1184,7 @@
                 <div class="scan-frame-reticle"></div>
             </div>
             <div style="font-size:0.75rem; color:var(--text-muted); text-align:center; margin-bottom:10px;" id="scan-status">
-                Placez le code-barre dans la grille
+                Placez le code-barre dans la grille ou utilisez votre douchette USB
             </div>
             <button class="m-btn primary" onclick="simulateBarcodeScan()">
                 <i class="fa-solid fa-barcode"></i> Simuler Lecture Code-Barre
@@ -1071,10 +1192,14 @@
         </div>
     </div>
 
+    <!-- Reçu : Coordonnées Client + Bouton Afficher TVA + Mail / PDF -->
     <div class="modal-overlay" id="modal-receipt">
         <div class="modal-box">
             <div class="modal-top">
-                <h3>REÇU &amp; COORDONNÉES CLIENT</h3>
+                <div class="modal-nav-left">
+                    <button class="back-to-menu-btn" id="receipt-back-btn" onclick="backToMenu('modal-receipt')">&lt;-</button>
+                    <h3>REÇU CLIENT</h3>
+                </div>
                 <i class="fa-solid fa-xmark close-x" onclick="closeModal('modal-receipt')"></i>
             </div>
 
@@ -1093,6 +1218,11 @@
                     <label class="m-label">Téléphone client</label>
                     <input type="tel" id="cust-phone" class="m-input" placeholder="+33 6 00 00 00 00" oninput="refreshReceiptPreview()">
                 </div>
+            </div>
+
+            <div class="toggle-row">
+                <span>Afficher la TVA sur le reçu</span>
+                <input type="checkbox" id="receipt-vat-toggle" checked onchange="syncVatToggleFromReceipt()">
             </div>
 
             <div class="receipt-paper" id="receipt-preview"></div>
@@ -1115,12 +1245,17 @@
     let lockoutUntil = 0;
 
     let currency = "€";
+    let currentLang = "fr";
     let inputBuffer = "";
     let scannerMode = "pos";
     let cameraStream = null;
     let scanInterval = null;
     let pendingAuthCallback = null;
     let dbInstance = null;
+
+    // Détection douchette USB (saisie rapide suivie de Enter)
+    let usbBuffer = "";
+    let usbLastTime = 0;
 
     let cart = [
         { name: "ARTICLE", price: 5.33, isDiscount: false, note: "" },
@@ -1137,7 +1272,7 @@
         {
             id: "TX-2041",
             time: "10:15",
-            method: "Carte",
+            method: "Vente enregistrée",
             total: 10.66,
             client: { name: "Client Comptoir", address: "", email: "", phone: "" },
             items: [{ name: "ARTICLE", price: 5.33 }, { name: "ARTICLE", price: 5.33 }]
@@ -1152,17 +1287,152 @@
         phone: "+33 1 42 00 00 00",
         fax: "+33 1 42 00 00 01",
         email: "contact@victorypos-demo.fr",
+        vat: "FR123456789 (20%)",
+        showVat: true,
         logoDataUrl: "",
         terms: "Merci de votre visite. Échange sous 14 jours avec reçu. TVA incluse.",
         receiptStyle: "ticket"
     };
+
+    const I18N = {
+        fr: {
+            loginSub: "Connexion opérateur & démonstration",
+            catalogBtn: "Catalogue",
+            receiptBtn: "Reçu",
+            qaSave: "Vente",
+            qaMail: "Mail/PDF",
+            qaUsb: "Scan",
+            qaKey: "Clé VM",
+            mCatalog: "Catalogue & Produits",
+            mDiscount: "Réduction & Remise",
+            mHistory: "Historique & Clôture Z",
+            mBackup: "Backup Clôture & Récupération",
+            mCompany: "Entreprise Infos & TVA",
+            mTpe: "TPE (USB / Réseau) & Douchette",
+            mCrypto: "Clé Cryptée Victory Manager",
+            mServer: "Compte Serveur (Démo)",
+            mSettings: "Paramètres, Réseau & Langues",
+            mBank: "CB / Compte Bancaire (Admin)",
+            mSecurity: "Sécurité & Audit",
+            mLock: "Verrouiller (Login)"
+        },
+        en: {
+            loginSub: "Operator login & live demo",
+            catalogBtn: "Catalog",
+            receiptBtn: "Receipt",
+            qaSave: "Save Sale",
+            qaMail: "Mail/PDF",
+            qaUsb: "Scan",
+            qaKey: "VM Key",
+            mCatalog: "Catalog & Products",
+            mDiscount: "Discount & Rebate",
+            mHistory: "History & Z Close",
+            mBackup: "Closure Backup & Restore",
+            mCompany: "Company Info & VAT",
+            mTpe: "POS Terminal (USB / LAN) & USB",
+            mCrypto: "Victory Manager Encrypted Key",
+            mServer: "Server Account (Demo)",
+            mSettings: "Settings, Network & Languages",
+            mBank: "Card / Bank Account (Admin)",
+            mSecurity: "Security & Audit Log",
+            mLock: "Lock Screen (Login)"
+        },
+        es: {
+            loginSub: "Acceso de operador y demostración",
+            catalogBtn: "Catálogo",
+            receiptBtn: "Recibo",
+            qaSave: "Venta",
+            qaMail: "Mail/PDF",
+            qaUsb: "Scan",
+            qaKey: "Clave VM",
+            mCatalog: "Catálogo y Productos",
+            mDiscount: "Descuento y Rebaja",
+            mHistory: "Historial y Cierre Z",
+            mBackup: "Backup Cierre y Recuperación",
+            mCompany: "Empresa, Info e IVA",
+            mTpe: "TPE (USB / Red) y Lector USB",
+            mCrypto: "Clave Cifrada Victory Manager",
+            mServer: "Cuenta Servidor (Demo)",
+            mSettings: "Ajustes, Red e Idiomas",
+            mBank: "Tarjeta / Cuenta Bancaria",
+            mSecurity: "Seguridad y Auditoría",
+            mLock: "Bloquear (Login)"
+        },
+        de: {
+            loginSub: "Bediener-Login & Demo",
+            catalogBtn: "Katalog",
+            receiptBtn: "Beleg",
+            qaSave: "Verkauf",
+            qaMail: "Mail/PDF",
+            qaUsb: "Scan",
+            qaKey: "VM-Key",
+            mCatalog: "Katalog & Produkte",
+            mDiscount: "Rabatt & Nachlass",
+            mHistory: "Verlauf & Z-Abschluss",
+            mBackup: "Abschluss-Backup & Wiederherstellung",
+            mCompany: "Firmeninfos & MwSt.",
+            mTpe: "Terminal (USB / Netzwerk) & USB",
+            mCrypto: "Victory Manager Schlüssel",
+            mServer: "Serverkonto (Demo)",
+            mSettings: "Einstellungen, Netzwerk & Sprachen",
+            mBank: "Karte / Bankkonto (Admin)",
+            mSecurity: "Sicherheit & Prüfprotokoll",
+            mLock: "Sperren (Login)"
+        }
+    };
+
+    function applyLanguageTexts(lang) {
+        currentLang = I18N[lang] ? lang : "fr";
+        const t = I18N[currentLang];
+        document.getElementById('login-welcome-sub').innerText = t.loginSub;
+        document.getElementById('t-btn-catalog').innerText = t.catalogBtn;
+        document.getElementById('t-btn-receipt').innerText = t.receiptBtn;
+        document.getElementById('t-qa-save').innerText = t.qaSave;
+        document.getElementById('t-qa-mail').innerText = t.qaMail;
+        document.getElementById('t-qa-usb').innerText = t.qaUsb;
+        document.getElementById('t-qa-key').innerText = t.qaKey;
+        document.getElementById('t-m-catalog').innerText = t.mCatalog;
+        document.getElementById('t-m-discount').innerText = t.mDiscount;
+        document.getElementById('t-m-history').innerText = t.mHistory;
+        document.getElementById('t-m-backup').innerText = t.mBackup;
+        document.getElementById('t-m-company').innerText = t.mCompany;
+        document.getElementById('t-m-tpe').innerText = t.mTpe;
+        document.getElementById('t-m-crypto').innerText = t.mCrypto;
+        document.getElementById('t-m-server').innerText = t.mServer;
+        document.getElementById('t-m-settings').innerText = t.mSettings;
+        document.getElementById('t-m-bank').innerText = t.mBank;
+        document.getElementById('t-m-security').innerText = t.mSecurity;
+        document.getElementById('t-m-lock').innerText = t.mLock;
+    }
+
+    function changeLanguage(lang) {
+        applyLanguageTexts(lang);
+        showToast("Langue : " + lang.toUpperCase());
+    }
+
+    // #6 Écoute Douchette Scanner USB (HID)
+    document.addEventListener("keydown", function (e) {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        const now = Date.now();
+        if (now - usbLastTime > 120) usbBuffer = "";
+        usbLastTime = now;
+
+        if (e.key === "Enter" && usbBuffer.length >= 3) {
+            const scanned = usbBuffer.trim();
+            usbBuffer = "";
+            handleScannedCode(scanned);
+        } else if (e.key && e.key.length === 1) {
+            usbBuffer += e.key;
+        }
+    });
 
     function showToast(msg) {
         const banner = document.getElementById('toast-banner');
         banner.innerText = msg;
         banner.classList.add('show');
         clearTimeout(banner._timer);
-        banner._timer = setTimeout(() => banner.classList.remove('show'), 2700);
+        banner._timer = setTimeout(() => banner.classList.remove('show'), 2600);
     }
 
     function addAuditLog(action) {
@@ -1187,7 +1457,7 @@
 
     function initIndexedDB() {
         if (!("indexedDB" in window)) return;
-        const req = indexedDB.open("VictoryPOS_DB", 1);
+        const req = indexedDB.open("VictoryPOS_DB", 2);
         req.onupgradeneeded = e => {
             const db = e.target.result;
             if (!db.objectStoreNames.contains("pos_store")) {
@@ -1201,7 +1471,7 @@
     }
 
     function persistToStorage() {
-        const payload = { currency, catalog, salesHistory, companyInfo, auditLogs };
+        const payload = { currency, currentLang, catalog, salesHistory, companyInfo, auditLogs };
         try {
             localStorage.setItem("victory_pos_backup_state", JSON.stringify(payload));
         } catch (_) {}
@@ -1226,12 +1496,15 @@
 
     function applyLoadedState(d) {
         if (d.currency) currency = d.currency;
+        if (d.currentLang) currentLang = d.currentLang;
         if (Array.isArray(d.catalog)) catalog = d.catalog;
         if (Array.isArray(d.salesHistory)) salesHistory = d.salesHistory;
         if (d.companyInfo) companyInfo = { ...companyInfo, ...d.companyInfo };
         if (Array.isArray(d.auditLogs)) auditLogs = d.auditLogs;
 
         document.getElementById('currency-symbol').innerText = currency;
+        document.getElementById('lang-select').value = currentLang;
+        applyLanguageTexts(currentLang);
         syncCompanyInputsAndLogin();
         updateDisplay();
     }
@@ -1242,6 +1515,9 @@
         document.getElementById('comp-phone').value = companyInfo.phone;
         document.getElementById('comp-fax').value = companyInfo.fax;
         document.getElementById('comp-email').value = companyInfo.email;
+        document.getElementById('comp-vat').value = companyInfo.vat;
+        document.getElementById('comp-show-vat').checked = Boolean(companyInfo.showVat);
+        document.getElementById('receipt-vat-toggle').checked = Boolean(companyInfo.showVat);
         document.getElementById('comp-terms').value = companyInfo.terms;
         document.getElementById('receipt-style').value = companyInfo.receiptStyle;
 
@@ -1273,7 +1549,7 @@
         const now = Date.now();
         if (now < lockoutUntil) {
             const sec = Math.ceil((lockoutUntil - now) / 1000);
-            showToast(`Compte temporairement verrouillé (${sec}s)`);
+            showToast(`Verrouillé (${sec}s)`);
             return;
         }
         const idVal = document.getElementById('login-id').value.trim();
@@ -1281,7 +1557,7 @@
         const hash = await sha256Hex(pswdVal);
 
         if (!idVal || !pswdVal) {
-            showToast("Veuillez saisir ID et mot de passe");
+            showToast("Saisissez ID et mot de passe");
             return;
         }
         if (idVal === ADMIN_LOGIN_ID && hash !== adminPassHash && pswdVal !== "demo") {
@@ -1292,7 +1568,7 @@
                 showToast("Trop d'essais : verrouillage 20s");
                 return;
             }
-            showToast("Identifiants admin invalides (Démo : ADMIN-01 / 1234)");
+            showToast("Identifiants invalides (Démo : ADMIN-01 / 1234)");
             return;
         }
         failedLoginAttempts = 0;
@@ -1308,7 +1584,7 @@
         setTimeout(() => {
             status.innerText = "Identité vérifiée ✓";
             setTimeout(() => {
-                addAuditLog("Connexion biométrique (Empreinte / Face ID)");
+                addAuditLog("Connexion biométrique");
                 unlockScreen("Authentification biométrique validée");
                 status.innerText = "Simuler Empreinte / Face ID";
                 icon.style.color = "rgba(255,255,255,0.92)";
@@ -1355,7 +1631,7 @@
             const liveVal = parseCommaInput(inputBuffer) || 0;
             totalEl.innerText = formatComma(liveVal);
         } else {
-            hint.innerText = cart.length > 0 ? `${cart.length} ligne(s)` : "Saisie montant";
+            hint.innerText = cart.length > 0 ? `${cart.length} ligne(s)` : "Prêt • Douchette USB active";
             totalEl.innerText = formatComma(getCartTotal());
         }
     }
@@ -1378,7 +1654,7 @@
             showToast("Aucune transaction en cours");
             return;
         }
-        openModal('modal-confirm-clear');
+        openModal('modal-confirm-clear', false);
     }
 
     function confirmClearTransaction() {
@@ -1419,66 +1695,78 @@
         };
     }
 
-    function recordTransaction(method) {
+    function saveCurrentSale(methodLabel) {
         if (inputBuffer !== "") validateEntry();
         const total = getCartTotal();
         if (total <= 0) {
-            showToast("Montant nul : saisissez un montant");
+            showToast("Ajoutez un montant ou un article avant d'enregistrer");
             return false;
         }
         const txRecord = {
             id: "TX-" + Math.floor(1000 + Math.random() * 9000),
             time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            method,
+            method: methodLabel || "Vente enregistrée",
             total,
             client: getClientDetailsFromReceipt(),
             items: cart.map(i => ({ name: i.name, price: i.price, note: i.note || "" }))
         };
         salesHistory.push(txRecord);
-        addAuditLog(`Paiement ${method} : ${formatComma(total)} ${currency} (${txRecord.id})`);
+        addAuditLog(`Vente sauvegardée ${txRecord.id} (${formatComma(total)} ${currency})`);
         persistToStorage();
         cart = [];
         inputBuffer = "";
         updateDisplay();
+        showToast(`Vente ${txRecord.id} sauvegardée`);
         return true;
     }
 
-    function processQuickPayment(method) {
-        const amt = getCartTotal() || parseCommaInput(inputBuffer) || 0;
-        if (recordTransaction(method)) {
-            showToast(`${method} encaissé (${formatComma(amt)} ${currency})`);
-        }
-    }
-
-    function openNfcModal() {
+    function triggerTpeTransaction() {
         if (inputBuffer !== "") validateEntry();
         const total = getCartTotal();
         if (total <= 0) {
-            showToast("Saisissez un montant avant le paiement NFC");
+            showToast("Saisissez un montant avant d'envoyer au TPE");
             return;
         }
-        document.getElementById('nfc-amount-display').innerText = `${formatComma(total)} ${currency}`;
-        document.getElementById('nfc-status-text').innerText = "Approchez la carte ou le smartphone NFC...";
-        openModal('modal-nfc');
-
-        if ("NDEFReader" in window) {
-            try {
-                const reader = new NDEFReader();
-                reader.scan().then(() => {
-                    reader.onreading = () => triggerNfcPayment();
-                }).catch(() => {});
-            } catch (_) {}
-        }
+        const iface = document.getElementById('tpe-interface').value;
+        const endpoint = document.getElementById('tpe-endpoint').value.trim();
+        addAuditLog(`Envoi TPE (${iface} - ${endpoint}) : ${formatComma(total)} ${currency}`);
+        closeModal('modal-tpe');
+        saveCurrentSale(`TPE (${iface})`);
     }
 
-    function triggerNfcPayment() {
-        document.getElementById('nfc-status-text').innerText = "Carte / appareil NFC détecté...";
-        setTimeout(() => {
-            closeModal('modal-nfc');
-            if (recordTransaction("NFC Sans Contact")) {
-                showToast("Paiement NFC sans contact validé");
-            }
-        }, 450);
+    // #7 Clé Cryptée vers Victory Manager
+    function buildEncryptedPayloadString() {
+        const snapshot = {
+            posId: document.getElementById('login-id').value.trim() || "POS-01",
+            company: companyInfo.name,
+            timestamp: new Date().toISOString(),
+            total: getCartTotal(),
+            items: cart,
+            recentSalesCount: salesHistory.length
+        };
+        const rawJson = JSON.stringify(snapshot);
+        const b64 = btoa(unescape(encodeURIComponent(rawJson)));
+        return `VMKEY-v1.${b64.split("").reverse().join("")}`;
+    }
+
+    function openCryptoKeyModal(fromMenu) {
+        if (fromMenu) closeModal('modal-menu');
+        document.getElementById('crypto-back-btn').style.display = fromMenu ? "inline-block" : "none";
+        generateEncryptedKey();
+        openModal('modal-crypto', false);
+    }
+
+    function generateEncryptedKey() {
+        const keyStr = buildEncryptedPayloadString();
+        document.getElementById('crypto-key-output').innerText = keyStr;
+    }
+
+    function sendKeyToVictoryManager() {
+        const vmTarget = document.getElementById('vm-target-ip').value.trim();
+        const keyStr = document.getElementById('crypto-key-output').innerText || buildEncryptedPayloadString();
+        addAuditLog(`Clé cryptée envoyée à Victory Manager (${vmTarget})`);
+        showToast(`Clé cryptée transmise vers Victory Manager (${vmTarget})`);
+        return keyStr;
     }
 
     function applyPercentDiscount(pct) {
@@ -1543,7 +1831,7 @@
         document.getElementById('auth-title').innerText = title;
         document.getElementById('auth-desc').innerText = desc;
         document.getElementById('auth-password').value = "";
-        openModal('modal-auth');
+        openModal('modal-auth', false);
     }
 
     async function verifyAuth() {
@@ -1618,10 +1906,11 @@
         renderCatalog();
     }
 
-    async function openScannerModal(mode) {
+    async function openScannerModal(mode, fromMenu) {
         scannerMode = mode;
-        openModal('modal-scanner');
-        document.getElementById('scan-status').innerText = "Activation caméra...";
+        document.getElementById('scanner-back-btn').style.display = fromMenu ? "inline-block" : "none";
+        openModal('modal-scanner', false);
+        document.getElementById('scan-status').innerText = "Caméra ou douchette USB prête...";
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
             try {
                 cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } } });
@@ -1641,7 +1930,7 @@
                     }, 500);
                 }
             } catch (_) {
-                document.getElementById('scan-status').innerText = "Logo VICTORY actif — utilisez 'Simuler Lecture Code-Barre'";
+                document.getElementById('scan-status').innerText = "Logo VICTORY actif — scan USB ou simulation";
             }
         }
     }
@@ -1659,11 +1948,11 @@
         } else {
             const p = catalog.find(item => item.code === code);
             if (p) {
-                cart.push({ name: p.name, price: p.price, isDiscount: false, note: `Scan ${code}` });
+                cart.push({ name: p.name, price: p.price, isDiscount: false, note: `USB/Scan ${code}` });
                 updateDisplay();
                 showToast(`Ajouté : ${p.name}`);
             } else {
-                cart.push({ name: `ARTICLE (${code})`, price: 9.90, isDiscount: false, note: "Scan" });
+                cart.push({ name: `ARTICLE (${code})`, price: 9.90, isDiscount: false, note: "USB/Scan" });
                 updateDisplay();
                 showToast(`Code ${code} ajouté`);
             }
@@ -1782,20 +2071,31 @@
         companyInfo.phone = document.getElementById('comp-phone').value.trim();
         companyInfo.fax = document.getElementById('comp-fax').value.trim();
         companyInfo.email = document.getElementById('comp-email').value.trim();
+        companyInfo.vat = document.getElementById('comp-vat').value.trim();
+        companyInfo.showVat = document.getElementById('comp-show-vat').checked;
         companyInfo.terms = document.getElementById('comp-terms').value.trim();
         companyInfo.receiptStyle = document.getElementById('receipt-style').value;
 
         syncCompanyInputsAndLogin();
         persistToStorage();
-        addAuditLog("Mise à jour informations entreprise");
+        addAuditLog("Mise à jour informations entreprise & TVA");
         closeModal('modal-company');
         showToast("Informations entreprise enregistrées");
     }
 
-    function openReceiptModal() {
-        if (inputBuffer !== "") validateEntry();
+    function syncVatToggleFromReceipt() {
+        companyInfo.showVat = document.getElementById('receipt-vat-toggle').checked;
+        document.getElementById('comp-show-vat').checked = companyInfo.showVat;
+        persistToStorage();
         refreshReceiptPreview();
-        openModal('modal-receipt');
+    }
+
+    function openReceiptModal(fromMenu) {
+        if (inputBuffer !== "") validateEntry();
+        document.getElementById('receipt-back-btn').style.display = fromMenu ? "inline-block" : "none";
+        document.getElementById('receipt-vat-toggle').checked = Boolean(companyInfo.showVat);
+        refreshReceiptPreview();
+        openModal('modal-receipt', false);
     }
 
     function refreshReceiptPreview() {
@@ -1807,6 +2107,10 @@
         const logoHtml = companyInfo.logoDataUrl
             ? `<img src="${companyInfo.logoDataUrl}" class="receipt-logo-img" alt="Logo">`
             : `<div style="font-weight:bold; font-size:0.9rem; text-align:center;">${companyInfo.name}</div>`;
+
+        const vatLine = companyInfo.showVat
+            ? `<div style="font-size:0.68rem; margin-top:3px;">TVA : ${companyInfo.vat || "Incluse"}</div>`
+            : "";
 
         const itemsHtml = cart.length
             ? cart.map(i => `<div style="display:flex; justify-content:space-between;"><span>${i.name}</span><span>${formatComma(i.price)} ${currency}</span></div>`).join("")
@@ -1826,6 +2130,7 @@
                 ${companyInfo.address}<br>
                 Tél: ${companyInfo.phone} | Fax: ${companyInfo.fax}<br>
                 ${companyInfo.email}
+                ${vatLine}
             </div>
             ${clientBlock}
             <hr style="border:none; border-top:1px dashed #94A3B8; margin:6px 0;">
@@ -1866,17 +2171,6 @@
         }, 400);
     }
 
-    function changeLanguage(lang) {
-        const sub = {
-            fr: "Connexion opérateur & démonstration",
-            en: "Operator login & live demo",
-            es: "Acceso de operador y demostración",
-            de: "Bediener-Login & Demo"
-        };
-        document.querySelector('.login-welcome-sub').innerText = sub[lang] || sub.fr;
-        showToast("Langue : " + lang.toUpperCase());
-    }
-
     function changeCurrency(val) {
         currency = val;
         document.getElementById('currency-symbol').innerText = currency;
@@ -1885,12 +2179,26 @@
         showToast("Devise : " + val);
     }
 
+    function saveNetworkAndSettings() {
+        const ipv4 = document.getElementById('net-ipv4').value.trim();
+        const ipv6 = document.getElementById('net-ipv6').value.trim();
+        const dns1 = document.getElementById('net-dns1').value.trim();
+        const dns2 = document.getElementById('net-dns2').value.trim();
+        const lang = document.getElementById('lang-select').value;
+        applyLanguageTexts(lang);
+        persistToStorage();
+        addAuditLog(`Réseau enregistré (IPv4: ${ipv4}, DNS: ${dns1}/${dns2})`);
+        closeModal('modal-settings');
+        showToast(`Réseau enregistré (${ipv4})`);
+        return ipv6;
+    }
+
     function requestBankAccess() {
         closeModal('modal-menu');
         openAuthModal(
             "ACCÈS BANCAIRE ADMIN",
             "Entrez l'ID (ADMIN-01) et le mot de passe (1234)",
-            () => openModal('modal-bank')
+            () => openModal('modal-bank', true)
         );
     }
 
@@ -1900,10 +2208,11 @@
         showToast("Coordonnées bancaires enregistrées");
     }
 
-    function openModal(id) {
+    function openModal(id, fromMenu) {
         if (id === 'modal-catalog') renderCatalog();
         if (id === 'modal-history') renderHistory();
         if (id === 'modal-security') renderAuditLogs();
+        if (fromMenu) closeModal('modal-menu');
         document.getElementById(id).classList.add('active');
     }
 
@@ -1911,14 +2220,20 @@
         document.getElementById(id).classList.remove('active');
     }
 
-    function switchModal(fromId, toId) {
+    function backToMenu(currentId) {
+        closeModal(currentId);
+        openModal('modal-menu', false);
+    }
+
+    function switchModal(fromId, toId, fromMenu) {
         closeModal(fromId);
-        openModal(toId);
+        openModal(toId, fromMenu);
     }
 
     (async function initApp() {
         adminPassHash = await sha256Hex(ADMIN_PLAIN_PASS);
         addAuditLog("Démarrage application VICTORY P.O.S");
+        applyLanguageTexts(currentLang);
         syncCompanyInputsAndLogin();
         updateDisplay();
         initIndexedDB();
